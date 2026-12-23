@@ -22,7 +22,7 @@ function Summary({ selectedComponents, subtotal, iva, total, onReset }) {
                 ))}
             </div>
             <div className="mt-6 space-y-3">
-                <div className="flex justify-between text-sm">
+                <div className="flex justify-between gap-3 text-sm">
                     <span className="text-slate-400">Subtotal</span>
                     <span className="font-medium text-white">{subtotal.toFixed(2)} €</span>
                 </div>
@@ -32,10 +32,11 @@ function Summary({ selectedComponents, subtotal, iva, total, onReset }) {
                 </div>
                 <div className="border-t border-slate-700 pt-4">
                     <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Total con IVA</p>
-                    <p className="mt-2 text-3xl font-bold text-blue-400">{total.toFixed(2)} €</p>
+                    <p className="mt-2 break-words text-2xl font-bold text-blue-400 sm:text-3xl">{total.toFixed(2)} €</p>
                 </div>
                 <button type="button" onClick={onReset}
-                className="mt-4 w-full rounded-lg border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-400 transition hover:border-red-500 hover:text-red-400">
+                className="mt-4 min-h-11 w-full rounded-lg border border-slate-700 px-3 py-2 text-sm font-semibold text-slate-400 transition hover:border-red-500
+                hover:text-red-400 sm:px-4">
                 Restablecer configuración</button>
             </div>
             <p className="mt-5 text-xs text-slate-500">Precios orientativos. IVA incluido en el total.</p>

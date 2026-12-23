@@ -12,20 +12,20 @@ function CategoryCard({ category, products, selectedProduct, onSelect, maxPrice,
     return (
         <section className="mb-10">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
+                <div className="flex min-w-0 items-center gap-3">
                     <span className="text-2xl">{categoryIcons[category]}</span>
                     <div>
-                        <h2 className="text-xl font-bold text-white">{categoryNames[category]}</h2>
+                        <h2 className="text-lg font-bold text-white sm:text-xl">{categoryNames[category]}</h2>
                         <p className="text-sm text-slate-500">{filteredProducts.length} componentes disponibles</p>
                     </div>
                 </div>
-                <span className={`rounded-full px-3 py-1 text-xs font-medium ${selectedProduct ? 'bg-green-500/10 text-green-400' : 'bg-slate-800 text-slate-400'}`}>
+                <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium ${selectedProduct ? 'bg-green-500/10 text-green-400' : 'bg-slate-800 text-slate-400'}`}>
                     {selectedProduct ? '1 seleccionado' : 'Pendiente de selección'}
                 </span>
             </div>
             <PriceFilter maxPrice={maxPrice} onMaxPriceChange={onMaxPriceChange} onClear={onClearFilter} />
             {filteredProducts.length > 0 ? (
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
                     {filteredProducts.map((product) => (<ProductCard key={product.id} product={product} selected={selectedProduct?.id === product.id} onSelect={onSelect} />))}
                 </div>
             ) : (

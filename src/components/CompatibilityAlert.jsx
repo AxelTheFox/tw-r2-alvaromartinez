@@ -11,9 +11,9 @@ function CompatibilityAlert({ title, status, message }) {
         <div className={`rounded-xl border p-4 ${style.container}`}>
             <div className="flex items-start gap-3">
                 <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-950/40 text-sm font-bold ${style.iconColor}`}>{style.icon}</span>
-                <div>
-                    <h3 className={`text-sm font-semibold ${style.title}`}>{title}</h3>
-                    <p className="mt-1 text-sm text-slate-300">{message}</p>
+                <div className="min-w-0 flex-1">
+                    <h3 className={`break-words text-sm font-semibold ${style.title}`}>{title}</h3>
+                    <p className="mt-1 break-words text-sm leading-relaxed text-slate-300">{message}</p>
                 </div>
             </div>
         </div>
