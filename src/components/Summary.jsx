@@ -5,7 +5,7 @@ const categoryNames = {
 function Summary({ selectedComponents, subtotal, iva, total }) {
     const selectedCount = Object.values(selectedComponents).filter((product) => product !== null).length
     return (
-        <aside className="h-fit rounded-2xl border border-slate-800 bg-slate-900 p-5 lg:sticky lg:top-6">
+        <aside className="h-fit rounded-2xl border border-slate-800 bg-slate-900 p-5">
             <div className="mb-5">
                 <h2 className="text-xl font-bold text-white">Tu presupuesto</h2>
                 <p className="mt-1 text-sm text-slate-400">{selectedCount} de 7 componentes seleccionados</p>
