@@ -1,0 +1,289 @@
+{
+  "cpu": [
+    {
+      "id": 1,
+      "name": "AMD Ryzen 5 9600X",
+      "brand": "AMD",
+      "price": 189.90,
+      "socket": "AM5",
+      "power": 65,
+      "specs": {
+        "cores": "6 núcleos",
+        "threads": "12 hilos",
+        "frequency": "3.9 - 5.4 GHz"
+      }
+    },
+    {
+      "id": 2,
+      "name": "AMD Ryzen 7 9850X3D",
+      "brand": "AMD",
+      "price": 439.95,
+      "socket": "AM5",
+      "power": 120,
+      "specs": {
+        "cores": "8 núcleos",
+        "threads": "16 hilos",
+        "frequency": "4.7 - 5.6 GHz"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Intel Core i5-14600KF",
+      "brand": "Intel",
+      "price": 259.90,
+      "socket": "LGA1700",
+      "power": 125,
+      "specs": {
+        "cores": "14 núcleos",
+        "threads": "20 hilos",
+        "frequency": "3.5 - 5.4 GHz"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Intel Core Ultra 9",
+      "brand": "Intel",
+      "price": 599.00,
+      "socket": "LGA1851",
+      "power": 250,
+      "specs": {
+        "cores": "24 núcleos",
+        "threads": "24 hilos",
+        "frequency": "3.2 - 5.7 GHz"
+      }
+    }
+  ],
+  "motherboard": [
+    {
+      "id": 5,
+      "name": "MSI B650 Gaming Plus WiFi",
+      "brand": "MSI",
+      "price": 169.90,
+      "socket": "AM5",
+      "formFactor": "ATX",
+      "specs": {
+        "chipset": "AMD B650",
+        "memory": "DDR5",
+        "connectivity": "WiFi 6E"
+      }
+    },
+    {
+      "id": 6,
+      "name": "ASUS TUF Gaming B650-Plus",
+      "brand": "ASUS",
+      "price": 189.90,
+      "socket": "AM5",
+      "formFactor": "ATX",
+      "specs": {
+        "chipset": "AMD B650",
+        "memory": "DDR5",
+        "connectivity": "Ethernet 2.5G"
+      }
+    },
+    {
+      "id": 7,
+      "name": "MSI PRO B760-P WiFi",
+      "brand": "MSI",
+      "price": 159.90,
+      "socket": "LGA1700",
+      "formFactor": "ATX",
+      "specs": {
+        "chipset": "Intel B760",
+        "memory": "DDR5",
+        "connectivity": "WiFi 6E"
+      }
+    },
+    {
+      "id": 8,
+      "name": "ASUS ROG MAXIMUS Z890 EXTREME",
+      "brand": "ASUS",
+      "price": 1550.99,
+      "socket": "LGA1851",
+      "formFactor": "E-ATX",
+      "specs": {
+        "chipset": "Intel Z890",
+        "memory": "DDR5",
+        "connectivity": "WiFi 7"
+      }
+
+    }
+  ],
+  "ram": [
+    {
+      "id": 9,
+      "name": "Corsair Vengeance RGB 16GB",
+      "brand": "Corsair",
+      "price": 368.80,
+      "capacity": 16,
+      "type": "DDR5",
+      "specs": {
+        "speed": "6000 MHz",
+        "modules": "2 x 8 GB"
+      }
+    },
+    {
+      "id": 10,
+      "name": "Kingston Fury Beast 32GB",
+      "brand": "Kingston",
+      "price": 799.00,
+      "capacity": 32,
+      "type": "DDR5",
+      "specs": {
+        "speed": "6000 MHz",
+        "modules": "2 x 16 GB"
+      }
+    },
+    {
+      "id": 11,
+      "name": "Corsair Vengeance 64GB",
+      "brand": "Corsair",
+      "price": 2039.46,
+      "capacity": 64,
+      "type": "DDR5",
+      "specs": {
+        "speed": "6000 MHz",
+        "modules": "2 x 32 GB"
+      }
+    }
+  ],
+  "storage": [
+    {
+      "id": 12,
+      "name": "Kingston NV2 1TB",
+      "brand": "Kingston",
+      "price": 149.95,
+      "capacity": "1 TB",
+      "specs": {
+        "type": "SSD NVMe",
+        "speed": "6000 MB/s"
+      }
+    },
+    {
+      "id": 13,
+      "name": "Samsung 990 PRO 2TB",
+      "brand": "Samsung",
+      "price": 464.95,
+      "capacity": "2 TB",
+      "specs": {
+        "type": "SSD NVMe",
+        "speed": "7450 MB/s"
+      }
+    },
+    {
+      "id": 14,
+      "name": "Crucial P3 Plus 1TB",
+      "brand": "Crucial",
+      "price": 317.00,
+      "capacity": "1 TB",
+      "specs": {
+        "type": "SSD NVMe",
+        "speed": "5000 MB/s"
+      }
+    }
+  ],
+  "gpu": [
+    {
+      "id": 15,
+      "name": "Gigabyte NVIDIA GeForce RTX 5060 Ti 16GB",
+      "brand": "Gigabyte",
+      "price": 979.00,
+      "power": 180,
+      "specs": {
+        "memory": "16 GB GDDR7",
+        "architecture": "Blackwell"
+      }
+    },
+    {
+      "id": 16,
+      "name": "Saphire Nitro+ AMD Radeon RX 9070 XT",
+      "brand": "Saphire",
+      "price": 1299.90,
+      "power": 304,
+      "specs": {
+        "memory": "16 GB GDDR6",
+        "architecture": "RDNA 4"
+      }
+    },
+    {
+      "id": 17,
+      "name": "MSI NVIDIA GeForce RTX 5080",
+      "brand": "MSI",
+      "price": 2179.99,
+      "power": 360,
+      "specs": {
+        "memory": "16 GB GDDR7",
+        "architecture": "Blackwell"
+      }
+    }
+  ],
+  "psu": [
+    {
+      "id": 18,
+      "name": "Corsair CV550",
+      "brand": "Corsair",
+      "price": 61.90,
+      "wattage": 550,
+      "specs": {
+        "efficiency": "80 Plus Bronze",
+        "modular": "No"
+      }
+    },
+    {
+      "id": 19,
+      "name": "Corsair RM750e",
+      "brand": "Corsair",
+      "price": 109.90,
+      "wattage": 750,
+      "specs": {
+        "efficiency": "80 Plus Gold",
+        "modular": "Sí"
+      }
+    },
+    {
+      "id": 20,
+      "name": "Corsair RM850e",
+      "brand": "Corsair",
+      "price": 129.90,
+      "wattage": 850,
+      "specs": {
+        "efficiency": "80 Plus Gold",
+        "modular": "Sí"
+      }
+    }
+  ],
+  "case": [
+    {
+      "id": 21,
+      "name": "Corsair 3000D Airflow",
+      "brand": "Corsair",
+      "price": 79.90,
+      "formFactor": "ATX",
+      "specs": {
+        "type": "Semitorre",
+        "cooling": "3 ventiladores incluidos"
+      }
+    },
+    {
+      "id": 22,
+      "name": "NZXT H5 Flow",
+      "brand": "NZXT",
+      "price": 94.90,
+      "formFactor": "ATX",
+      "specs": {
+        "type": "Semitorre",
+        "cooling": "2 ventiladores incluidos"
+      }
+    },
+    {
+      "id": 23,
+      "name": "Cooler Master MasterBox Q300L",
+      "brand": "Cooler Master",
+      "price": 54.90,
+      "formFactor": "Micro-ATX",
+      "specs": {
+        "type": "Semitorre compacta",
+        "cooling": "1 ventilador incluido"
+      }
+    }
+  ]
+}
