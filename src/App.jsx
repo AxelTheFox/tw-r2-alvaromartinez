@@ -4,12 +4,13 @@ import CategoryCard from './components/CategoryCard'
 import Summary from './components/Summary'
 import CompatibilityAlert from './components/CompatibilityAlert'
 import SavedConfigurations from './components/SavedConfigurations'
-import ConfigurationComparison from './components/ConfigurationComparation'
+import ConfigurationComparison from './components/ConfigurationComparison'
 
 import components from './data/components.json'
 
 function App() {
   const categories = ['cpu', 'motherboard', 'ram', 'storage', 'gpu', 'psu', 'case']
+  const [priceFilters, setPriceFilters] = useState({ cpu: 2500, motherboard: 2500, ram: 2500, storage: 2500, gpu: 2500, psu: 2500, case: 2500 })
   const [selectedComponents, setSelectedComponents] = useState({ cpu: null, motherboard: null, ram: null, storage: null, gpu: null, psu: null, case: null })
   const [savedConfigurations, setSavedConfigurations] = useState(() => {
     try {
@@ -30,9 +31,11 @@ function App() {
     setSavedConfigurations((previous) => [...previous, newConfiguration])
   }
 
-  const handleLoadConfiguration = (configuration) => { setSelectedComponents(configuration.components) }
+  const handleLoadConfiguration = (configuration) => setSelectedComponents(configuration.components)
   const handleDeleteConfiguration = (id) => setSavedConfigurations((previous) => previous.filter((configuration) => configuration.id !== id))
   const handleReset = () => setSelectedComponents({ cpu: null, motherboard: null, ram: null, storage: null, gpu: null, psu: null, case: null })
+  const handlePriceFilterChange = (category, maxPrice) => setPriceFilters((previous) => ({ ...previous, [category]: maxPrice }))
+  const handleClearPriceFilter = (category) => setPriceFilters((previous) => ({ ...previous, [category]: 2500 }))
   
   const budget = useMemo(() => { const subtotal = Object.values(selectedComponents).reduce((total, product) => total + (product ? product.price : 0), 0)
     const iva = Math.round(subtotal * 0.21 * 100) / 100
@@ -91,8 +94,9 @@ function App() {
           {/* Categorías de componentes */}
           <div className="min-w-0 space-y-6">
             {categories.map((category) => (
-              <CategoryCard key={category} category={category} products={components[category]}
-              selectedProduct={selectedComponents[category]} onSelect={(product) => handleSelect(category, product)} />
+              <CategoryCard key={category} category={category} products={components[category]} selectedProduct={selectedComponents[category]}
+              onSelect={(product) => handleSelect(category, product)} maxPrice={priceFilters[category]} onMaxPriceChange={(maxPrice) => handlePriceFilterChange(category, maxPrice)}
+              onClearFilter={() => handleClearPriceFilter(category)} />
             ))}
           </div>
           {/* Resumen y compatibilidad */}
