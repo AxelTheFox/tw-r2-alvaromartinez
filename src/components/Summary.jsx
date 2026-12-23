@@ -2,7 +2,7 @@ const categoryNames = {
     cpu: 'Procesador', motherboard: 'Placa base', ram: 'Memoria RAM', storage: 'Almacenamiento', gpu: 'Tarjeta gráfica', psu: 'Fuente de alimentación', case: 'Caja'
 }
 
-function Summary({ selectedComponents, subtotal, iva, total }) {
+function Summary({ selectedComponents, subtotal, iva, total, onReset }) {
     const selectedCount = Object.values(selectedComponents).filter((product) => product !== null).length
     return (
         <aside className="h-fit rounded-2xl border border-slate-800 bg-slate-900 p-5">
@@ -34,6 +34,9 @@ function Summary({ selectedComponents, subtotal, iva, total }) {
                     <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Total con IVA</p>
                     <p className="mt-2 text-3xl font-bold text-blue-400">{total.toFixed(2)} €</p>
                 </div>
+                <button type="button" onClick={onReset}
+                className="mt-4 w-full rounded-lg border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-400 transition hover:border-red-500 hover:text-red-400">
+                Restablecer configuración</button>
             </div>
             <p className="mt-5 text-xs text-slate-500">Precios orientativos. IVA incluido en el total.</p>
         </aside>

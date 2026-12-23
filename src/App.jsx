@@ -1,15 +1,37 @@
-import { useState, useMemo } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import Header from './components/Header'
 import CategoryCard from './components/CategoryCard'
 import Summary from './components/Summary'
 import CompatibilityAlert from './components/CompatibilityAlert'
+import SavedConfigurations from './components/SavedConfigurations'
 
 import components from './data/components.json'
 
 function App() {
   const categories = ['cpu', 'motherboard', 'ram', 'storage', 'gpu', 'psu', 'case']
   const [selectedComponents, setSelectedComponents] = useState({ cpu: null, motherboard: null, ram: null, storage: null, gpu: null, psu: null, case: null })
+  const [savedConfigurations, setSavedConfigurations] = useState(() => {
+    try {
+      const storedConfigurations = localStorage.getItem('buildpc-configurations')
+      return storedConfigurations ? JSON.parse(storedConfigurations) : []
+    } catch (error) {
+      console.error('Error al recuperar las configuraciones:', error)
+      return []
+    }
+  })
+
+  useEffect(() => { localStorage.setItem('buildpc-configurations', JSON.stringify(savedConfigurations)) }, [savedConfigurations])
+
   const handleSelect = (category, product) => { setSelectedComponents((previous) => ({ ...previous, [category]: product })) }
+  const handleSaveConfiguration = (name) => {
+    if (savedConfigurations.length >= 3) return
+    const newConfiguration = { id: Date.now(), name, components: { ...selectedComponents } }
+    setSavedConfigurations((previous) => [...previous, newConfiguration])
+  }
+
+  const handleLoadConfiguration = (configuration) => { setSelectedComponents(configuration.components) }
+  const handleDeleteConfiguration = (id) => setSavedConfigurations((previous) => previous.filter((configuration) => configuration.id !== id))
+  const handleReset = () => setSelectedComponents({ cpu: null, motherboard: null, ram: null, storage: null, gpu: null, psu: null, case: null })
   
   const budget = useMemo(() => { const subtotal = Object.values(selectedComponents).reduce((total, product) => total + (product ? product.price : 0), 0)
     const iva = Math.round(subtotal * 0.21 * 100) / 100
@@ -74,12 +96,13 @@ function App() {
           </div>
           {/* Resumen y compatibilidad */}
           <div className="space-y-5 lg:sticky lg:top-6 lg:self-start">
-            <Summary selectedComponents={selectedComponents} subtotal={budget.subtotal} iva={budget.iva} total={budget.total} />
+            <Summary selectedComponents={selectedComponents} subtotal={budget.subtotal} iva={budget.iva} total={budget.total} onReset={handleReset} />
             <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
               <h2 className="mb-4 text-lg font-bold text-white">Compatibilidad</h2>
               <div className="space-y-3">
                 <CompatibilityAlert title="Socket del procesador y placa base" status={compatibility.socketStatus} message={compatibility.socketMessage} />
                 <CompatibilityAlert title="Potencia de la fuente" status={compatibility.powerStatus} message={compatibility.powerMessage} />
+                <SavedConfigurations savedConfigurations={savedConfigurations} onSave={handleSaveConfiguration} onLoad={handleLoadConfiguration} onDelete={handleDeleteConfiguration} />
               </div>
             </section>
           </div>
