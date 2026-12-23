@@ -1,16 +1,55 @@
-# React + Vite
+# BuildPC - Configurador de presupuesto de un PC
+Aplicación web para configurar un ordenador seleccionando sus componentes y calculando automáticamente el presupuesto, desarrollada con **React, Vite y Tailwind CSS**.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Características
+- Catálogo de componentes dividido en siete categorías: procesador, placa base, memoria RAM, almacenamiento, tarjeta gráfica, fuente de alimentación y caja.
+- Selección de componentes para montar una configuración personalizada.
+- Cálculo automático del subtotal, IVA (21 %) y precio total.
+- Comprobación de compatibilidad entre el socket del procesador y la placa base.
+- Estimación de la potencia necesaria y comprobación de la fuente de alimentación.
+- Posibilidad de guardar hasta tres configuraciones con nombre.
+- Persistencia de las configuraciones mediante localStorage.
+- Carga y eliminación de configuraciones guardadas.
+- Comparador de dos configuraciones con sus componentes y diferencias de precio.
+- Filtro de precio máximo independiente para cada categoría.
+- Posibilidad de restablecer la configuración actual.
+- Diseño responsive para móviles, tablets y ordenadores.
 
-Currently, two official plugins are available:
+## Tecnologías
+- React
+- JavaScript
+- Vite
+- Tailwind CSS
+- HTML5
+- CSS3
+- localStorage
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Instalación y ejecución
+Clonar el repositorio:
+```bash
+git clone https://github.com/AxelTheFox/tw-r2-alvaromartinez.git
+cd tw-r2-alvaromartinez
+```
 
-## React Compiler
+Instalar dependencias:
+```bash
+npm install
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Iniciar el proyecto:
+```bash
+npm run dev
+```
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Estructura de componentes
+- **App.jsx:** componente principal; gestiona los componentes seleccionados, los cálculos del presupuesto, la compatibilidad y las configuraciones guardadas.
+- **Header.jsx:** muestra el encabezado y el nombre de la aplicación.
+- **CategoryCard.jsx:** muestra los productos de cada categoría y permite seleccionarlos.
+- **ProductCard.jsx:** representa cada componente del catálogo con sus características y precio.
+- **PriceFilter.jsx:** permite filtrar los componentes según un precio máximo.
+- **Summary.jsx:** muestra los componentes seleccionados y calcula el presupuesto con IVA.
+- **CompatibilityAlert.jsx:** muestra los avisos de compatibilidad del procesador, la placa base y la fuente de alimentación.
+- **SavedConfigurations.jsx:** permite guardar, cargar y eliminar configuraciones.
+- **ConfigurationComparation.jsx:** compara dos configuraciones guardadas.
+- **components.json:** contiene el catálogo de componentes y sus características.
+- **index.css:** contiene los estilos globales de la aplicación.
