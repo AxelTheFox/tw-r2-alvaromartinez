@@ -4,6 +4,7 @@ import CategoryCard from './components/CategoryCard'
 import Summary from './components/Summary'
 import CompatibilityAlert from './components/CompatibilityAlert'
 import SavedConfigurations from './components/SavedConfigurations'
+import ConfigurationComparison from './components/ConfigurationComparation'
 
 import components from './data/components.json'
 
@@ -103,6 +104,7 @@ function App() {
                 <CompatibilityAlert title="Socket del procesador y placa base" status={compatibility.socketStatus} message={compatibility.socketMessage} />
                 <CompatibilityAlert title="Potencia de la fuente" status={compatibility.powerStatus} message={compatibility.powerMessage} />
                 <SavedConfigurations savedConfigurations={savedConfigurations} onSave={handleSaveConfiguration} onLoad={handleLoadConfiguration} onDelete={handleDeleteConfiguration} />
+                <ConfigurationComparison savedConfigurations={savedConfigurations} />
               </div>
             </section>
           </div>
